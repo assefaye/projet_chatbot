@@ -8,7 +8,8 @@ pypdf
 openpyxl
 plotly
 python-dotenv
-streamlit_nightly==1.38.1.dev20240830
+#streamlit_nightly==1.38.1.dev20240830
+streamlit
 # --- Database Connectors ---
 sqlalchemy
 # For PostgreSQL

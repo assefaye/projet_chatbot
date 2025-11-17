@@ -17,7 +17,7 @@ import plotly.express as px
 # --- Dictionnaire de Traductions (i18n) ---
 translations = {
     "fr": {
-        "page_title": "Chatbot Analytique Ultime",
+        "page_title": "Chatbot Analytique",
         "lang_selector": "Langue",
         "sidebar": {
             "data_source_header": "1. Source des Données",
@@ -44,7 +44,7 @@ translations = {
             "cancel_button": "Annuler"
         },
         "main": {
-            "title": "🤖 Chatbot Analytique Ultime",
+            "title": "🤖 Chatbot Analytique",
             "subtitle": "Chargez vos données, préparez-les, puis discutez avec un analyste IA pour en extraire des insights.",
             "info_start": "👈 Commencez par charger un jeu de données via la barre latérale.",
             "header_preparation": "2. Exploration et Préparation",
@@ -128,7 +128,7 @@ Code Python à générer (une seule ligne) :
         }
     },
     "en": {
-        "page_title": "Ultimate Analytical Chatbot",
+        "page_title": "Analytical Chatbot",
         "lang_selector": "Language",
         "sidebar": {
             "data_source_header": "1. Data Source",
@@ -155,7 +155,7 @@ Code Python à générer (une seule ligne) :
             "cancel_button": "Cancel"
         },
         "main": {
-            "title": "🤖 Ultimate Analytical Chatbot",
+            "title": "🤖 Analytical Chatbot",
             "subtitle": "Load your data, prepare it, then chat with an AI analyst to extract insights.",
             "info_start": "👈 Get started by loading a dataset from the sidebar.",
             "header_preparation": "2. Exploration and Preparation",
@@ -326,7 +326,6 @@ def handle_chat_query(user_query, df, model_name):
     except Exception as e:
         return t("ai.exec_error").format(model=model_name, code=generated_code, error=e)
 
-
 # --- Fonctions de Chargement ---
 def load_from_file(uploaded_file):
     try:
@@ -468,7 +467,7 @@ def run_reset_confirmation_modal():
 @st.dialog(t("chatbot_modal.title"), width="large")
 def run_chatbot_modal():
     st.info(t("chatbot_modal.info"))
-    model_options = ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro']
+    model_options = ['gemini-2.5-flash', 'gemini-2.0-flash','gemini-1.5-flash','gemini-2.5-pro']
     st.selectbox(t("chatbot_modal.model_select"), options=model_options, index=model_options.index(st.session_state.selected_model), key='selected_model')
     st.divider()
 
@@ -503,7 +502,6 @@ if st.session_state.get('show_reset_modal', False):
     run_reset_confirmation_modal()
 elif st.session_state.get('show_chat_modal', False):
     run_chatbot_modal()
-
 
 # --- ZONE PRINCIPALE ---
 if st.session_state.data_loaded:
@@ -589,3 +587,4 @@ if st.session_state.data_loaded:
 
 else:
     st.info(t("main.info_start"))
+
